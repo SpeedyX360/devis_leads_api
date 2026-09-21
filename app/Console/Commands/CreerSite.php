@@ -7,7 +7,7 @@ use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
-#[Signature('site:creer {nom : Nom du site, ex. devisassurancedecennale.fr}')]
+#[Signature('site:creer {nom : Domaine du site, ex. devisassurancedecennale.fr, ou localhost:3000 en développement}')]
 #[Description('Donne un token à un site et l\'affiche, une seule fois')]
 class CreerSite extends Command
 {
