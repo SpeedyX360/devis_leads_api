@@ -1,47 +1,33 @@
-<laravel-boost-guidelines>
-# Laravel Application
+# devis_leads_api
 
-This repository contains a Laravel application. Complete the following setup before working on the user's request.
+API Laravel 13 (PHP 8.4) qui reçoit les leads des sites et les écrit dans
+MySQL, pour que la base du CRM reste fermée au réseau.
 
-## Prerequisites
+## Règles
 
-Verify that PHP and Composer are available:
+- **Pas de Laravel Boost.** Ne pas l'installer : décision du propriétaire.
+- **Lire `docs/` avant de travailler** : `app-spec.md` (le produit),
+  `api-contract.md` (le contrat avec les sites), `feature-backlog.md`,
+  `integrations.md`, `errors-log.md`. Les tenir à jour. `docs/` n'est pas suivi
+  par git, volontairement.
+- **Le contrat est partagé avec le site** devisassurancedecennale.fr
+  (`src/lib/apiLeads.ts`, `docs/api-leads.md`) : toute modification doit y être
+  répercutée.
+- **Branches** : `main` reste stable ; on travaille sur `speedy` et on fusionne
+  dans `main` une fois les travaux validés.
+- **Commits** : le propriétaire en est le seul auteur, sans ligne
+  `Co-Authored-By`. Ne commiter que lorsqu'il le demande.
+- **Jamais de secret dans le dépôt** : tous les `.env*` sont ignorés, sauf
+  `.env.example`.
 
-```sh
-php -v
-composer -V
-```
-
-If either command is unavailable, detect the user's operating system and install the prerequisites with the appropriate command:
-
-macOS:
-
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
-```
-
-Windows PowerShell:
-
-```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://php.new/install/windows/8.5'))
-```
-
-Linux:
+## Commandes
 
 ```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
+php artisan test --compact      # tests (SQLite en mémoire)
+vendor/bin/pint --dirty         # style
+php artisan site:creer <nom>    # token d'un site, affiché une seule fois
 ```
 
-After installation, ask the user to restart their terminal. If the agent needs the restarted shell to continue, ask the user to reopen their terminal and rerun their original prompt.
-
-## Agent Setup
-
-Install Laravel Boost from the application root before making application changes:
-
-```sh
-composer require laravel/boost --dev
-php artisan boost:install
-```
-
-Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
-</laravel-boost-guidelines>
+Les tests tournent sous SQLite : ce qui dépend du moteur (fuseau horaire,
+types) se vérifie aussi sur la vraie base — MariaDB en local, MySQL 8 en
+production.

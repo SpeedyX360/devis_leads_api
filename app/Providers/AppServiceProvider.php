@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +22,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Compté par site : un site qui s'emballe ne freine pas les autres.
+        RateLimiter::for('leads', fn (Request $request) => Limit::perMinute(60)
+            ->by('site:'.$request->attributes->get('site')?->id));
     }
 }
